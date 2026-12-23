@@ -1,0 +1,35 @@
+name: Attach Release Asset
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.2.0)
+        required: true
+        type: string
+      file:
+        description: APK filename on the releases branch
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout releases branch
+        uses: actions/checkout@v4
+        with:
+          ref: releases
+          sparse-checkout: |
+            ${{ inputs.file }}
+          sparse-checkout-cone-mode: false
+
+      - name: Upload APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -f "${{ inputs.file }}"
+          gh release upload "${{ inputs.tag }}" "${{ inputs.file }}" --clobber
