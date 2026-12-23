@@ -1,0 +1,94 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Deep midnight backdrop -->
+    <path android:pathData="M0,0H48V48H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="48"
+                android:endY="48">
+                <item android:color="#FF0B1020" android:offset="0" />
+                <item android:color="#FF151E38" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle electric blue-violet radial glow -->
+    <path android:pathData="M0,0H48V48H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="24"
+                android:centerY="24"
+                android:gradientRadius="26">
+                <item android:color="#554F46E5" android:offset="0" />
+                <item android:color="#2238BDF8" android:offset="0.55" />
+                <item android:color="#000B1020" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Left pillar -->
+    <path android:pathData="M13.5,11C12.12,11 11,12.12 11,13.5V34.5C11,35.88 12.12,37 13.5,37H16C17.38,37 18.5,35.88 18.5,34.5V13.5C18.5,12.12 17.38,11 16,11H13.5Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="14.5"
+                android:startY="11"
+                android:endX="14.5"
+                android:endY="37">
+                <item android:color="#FF38BDF8" android:offset="0" />
+                <item android:color="#FF2563EB" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Right pillar -->
+    <path android:pathData="M32,11C30.62,11 29.5,12.12 29.5,13.5V34.5C29.5,35.88 30.62,37 32,37H34.5C35.88,37 37,35.88 37,34.5V13.5C37,12.12 35.88,11 34.5,11H32Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="33.5"
+                android:startY="11"
+                android:endX="33.5"
+                android:endY="37">
+                <item android:color="#FF818CF8" android:offset="0" />
+                <item android:color="#FF6D28D9" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft drop shadow behind diagonal ribbon -->
+    <path
+        android:fillColor="#55070A14"
+        android:pathData="M14.2,11.6L19.6,11.6L35.2,36.8L29.2,36.8Z" />
+
+    <!-- Signature sweeping diagonal ribbon -->
+    <path android:pathData="M12.2,11.8C12.8,11.2 13.6,11 14.5,11H17.6C18.5,11 19.3,11.45 19.8,12.2L35.8,35.2C36.6,36.35 35.75,37 34.35,37H30.55C29.65,37 28.85,36.55 28.35,35.8L12.15,12.9C11.9,12.5 11.95,12.1 12.2,11.8Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="13"
+                android:startY="11"
+                android:endX="35"
+                android:endY="37">
+                <item android:color="#FFFFFFFF" android:offset="0" />
+                <item android:color="#FFBAE6FD" android:offset="0.45" />
+                <item android:color="#FF818CF8" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Crisp subtle inner specular line along ribbon -->
+    <path
+        android:fillColor="#44FFFFFF"
+        android:pathData="M15.4,11.9H17.2L32.4,34.4L30.8,34.4Z" />
+
+</vector>

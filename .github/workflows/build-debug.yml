@@ -1,0 +1,226 @@
+name: Build Styflix Debug APKs
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which debug APK(s) to build
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - standard
+          - tv
+          - safe
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  debug-standard:
+    name: Debug APK (Standard)
+    if: ${{ inputs.target == 'all' || inputs.target == 'standard' || inputs.target == '' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+              echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > app/google-services.json
+              echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON_BASE64 secret."
+            elif [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+              echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON secret."
+            else
+              echo "::error::Missing app/google-services.json. Add it to the repo or set the GOOGLE_SERVICES_JSON (raw JSON) or GOOGLE_SERVICES_JSON_BASE64 GitHub Secret."
+              exit 1
+            fi
+          fi
+
+      - name: Ensure debug.keystore exists
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -keystore debug.keystore \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+            echo "Generated temporary debug.keystore for CI debug APK signing."
+          fi
+
+      - name: Run unit tests & build Standard Debug APK
+        env:
+          TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest assembleDebug --console=plain
+
+      - name: Upload Standard Debug APK
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: styflix-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+  debug-tv:
+    name: Debug APK (Android TV / Google TV)
+    if: ${{ inputs.target == 'all' || inputs.target == 'tv' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify Android TV / Google TV manifest & banner
+        run: |
+          test -f app/src/main/res/drawable-xhdpi/tv_banner.png || { echo "::error::Missing TV banner app/src/main/res/drawable-xhdpi/tv_banner.png"; exit 1; }
+          grep -q 'LEANBACK_LAUNCHER' app/src/main/AndroidManifest.xml || { echo "::error::Missing LEANBACK_LAUNCHER category in AndroidManifest.xml"; exit 1; }
+          grep -q 'android.software.leanback' app/src/main/AndroidManifest.xml || { echo "::error::Missing android.software.leanback feature in AndroidManifest.xml"; exit 1; }
+          grep -q 'android.hardware.touchscreen' app/src/main/AndroidManifest.xml || { echo "::error::Missing android.hardware.touchscreen feature in AndroidManifest.xml"; exit 1; }
+          grep -q 'android:banner="@drawable/tv_banner"' app/src/main/AndroidManifest.xml || { echo "::error::Missing android:banner attribute in AndroidManifest.xml"; exit 1; }
+          echo "Android TV / Google TV manifest and banner verified."
+
+      - name: Restore google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+              echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > app/google-services.json
+              echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON_BASE64 secret."
+            elif [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+              echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON secret."
+            else
+              echo "::error::Missing app/google-services.json. Add it to the repo or set the GOOGLE_SERVICES_JSON (raw JSON) or GOOGLE_SERVICES_JSON_BASE64 GitHub Secret."
+              exit 1
+            fi
+          fi
+
+      - name: Ensure debug.keystore exists
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -keystore debug.keystore \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+            echo "Generated temporary debug.keystore for CI debug APK signing."
+          fi
+
+      - name: Run unit tests & build TV Debug APK
+        env:
+          TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest assembleDebug --console=plain
+          mkdir -p "${{ runner.temp }}/tv-debug"
+          cp app/build/outputs/apk/debug/*.apk "${{ runner.temp }}/tv-debug/"
+
+      - name: Upload TV Debug APK
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: styflix-tv-debug-apk
+          path: ${{ runner.temp }}/tv-debug/*.apk
+
+  debug-safe:
+    name: Debug APK (Safe — No 18+)
+    if: ${{ inputs.target == 'all' || inputs.target == 'safe' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify Mobile, TV & Safe-Only configuration
+        run: |
+          test -f app/src/main/res/drawable-xhdpi/tv_banner.png || { echo "::error::Missing TV banner app/src/main/res/drawable-xhdpi/tv_banner.png"; exit 1; }
+          grep -q 'LEANBACK_LAUNCHER' app/src/main/AndroidManifest.xml || { echo "::error::Missing LEANBACK_LAUNCHER category in AndroidManifest.xml"; exit 1; }
+          grep -q 'android.software.leanback' app/src/main/AndroidManifest.xml || { echo "::error::Missing android.software.leanback feature in AndroidManifest.xml"; exit 1; }
+          grep -q 'android.hardware.touchscreen' app/src/main/AndroidManifest.xml || { echo "::error::Missing android.hardware.touchscreen feature in AndroidManifest.xml"; exit 1; }
+          grep -q 'android:banner="@drawable/tv_banner"' app/src/main/AndroidManifest.xml || { echo "::error::Missing android:banner attribute in AndroidManifest.xml"; exit 1; }
+          grep -q 'SAFE_ONLY' app/build.gradle.kts || { echo "::error::Missing SAFE_ONLY BuildConfig field in app/build.gradle.kts"; exit 1; }
+          grep -q 'BuildConfig.SAFE_ONLY' app/src/main/java/com/aperture/app/data/preferences/UserPreferencesRepository.kt || { echo "::error::Missing SAFE_ONLY enforcement in UserPreferencesRepository.kt"; exit 1; }
+          grep -q 'if (!BuildConfig.SAFE_ONLY)' app/src/main/java/com/aperture/app/ui/screens/settings/SettingsScreen.kt || { echo "::error::Missing SAFE_ONLY UI guard in SettingsScreen.kt"; exit 1; }
+          echo "Mobile, Android TV / Google TV, and Safe-Only guards verified."
+
+      - name: Restore google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+              echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > app/google-services.json
+              echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON_BASE64 secret."
+            elif [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+              echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON secret."
+            else
+              echo "::error::Missing app/google-services.json. Add it to the repo or set the GOOGLE_SERVICES_JSON (raw JSON) or GOOGLE_SERVICES_JSON_BASE64 GitHub Secret."
+              exit 1
+            fi
+          fi
+
+      - name: Ensure debug.keystore exists
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -keystore debug.keystore \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+            echo "Generated temporary debug.keystore for CI debug APK signing."
+          fi
+
+      - name: Run unit tests & build Safe Debug APK
+        env:
+          TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest assembleDebug -PsafeOnly=true --console=plain
+          grep -q 'SAFE_ONLY = true;' app/build/generated/source/buildConfig/debug/com/aperture/app/BuildConfig.java || { echo "::error::SAFE_ONLY was not true in debug BuildConfig"; exit 1; }
+          mkdir -p "${{ runner.temp }}/safe-debug"
+          cp app/build/outputs/apk/debug/*.apk "${{ runner.temp }}/safe-debug/"
+
+      - name: Upload Safe Debug APK
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: styflix-safe-debug-apk
+          path: ${{ runner.temp }}/safe-debug/*.apk

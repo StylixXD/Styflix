@@ -1,0 +1,80 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Deep obsidian steel backdrop -->
+    <path android:pathData="M0,0H48V48H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="48"
+                android:endY="48">
+                <item android:color="#FF090B10" android:offset="0" />
+                <item android:color="#FF181B25" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle crimson-ember atmospheric glow -->
+    <path android:pathData="M0,0H48V48H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="25"
+                android:centerY="27"
+                android:gradientRadius="24">
+                <item android:color="#55EF4444" android:offset="0" />
+                <item android:color="#22F97316" android:offset="0.55" />
+                <item android:color="#00090B10" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Original crimson-ember energy slash arc -->
+    <path android:pathData="M34.2,10.5C37.4,15.6 38.1,22.8 34.4,29.1C30.4,35.8 22.4,39.2 14.4,37.1C12.7,36.6 11.4,35.9 10.6,35.2C17.4,36.3 24.9,33.7 29.1,27.8C32.8,22.6 33.9,16.2 34.2,10.5Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="35"
+                android:startY="11"
+                android:endX="12"
+                android:endY="37">
+                <item android:color="#FFF97316" android:offset="0" />
+                <item android:color="#FFEF4444" android:offset="0.6" />
+                <item android:color="#FFB91C1C" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Original stylized silver-white crescent moon blade -->
+    <path android:pathData="M32.4,8.6C24.4,9.8 16.5,14.6 12.6,22.2C9.7,27.8 9.8,33.5 11.8,36.4C14.1,32.0 17.8,28.1 22.9,25.2C27.5,22.6 31.3,18.2 32.8,12.8C33.1,11.4 33.0,9.8 32.4,8.6Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="32"
+                android:startY="9"
+                android:endX="12"
+                android:endY="36">
+                <item android:color="#FFFFFFFF" android:offset="0" />
+                <item android:color="#FFE2E8F0" android:offset="0.55" />
+                <item android:color="#FF94A3B8" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Razor edge highlight along outer curve -->
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M31.6,9.5C24.3,11.1 17.3,15.7 13.8,22.7C11.9,26.5 11.4,30.2 11.9,33.0C12.2,29.5 13.4,25.9 15.6,22.4C19.4,16.5 25.4,12.1 31.6,9.5Z" />
+
+    <!-- Subtle star glint near blade tip -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M33.2,8.4L33.9,10.3L35.8,11.0L33.9,11.7L33.2,13.6L32.5,11.7L30.6,11.0L32.5,10.3Z" />
+
+</vector>

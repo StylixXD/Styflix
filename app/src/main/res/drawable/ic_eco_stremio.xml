@@ -1,0 +1,70 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Deep royal violet backdrop -->
+    <path android:pathData="M0,0H48V48H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="48"
+                android:endY="48">
+                <item android:color="#FF1C1042" android:offset="0" />
+                <item android:color="#FF2D1966" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft violet halo -->
+    <path android:pathData="M0,0H48V48H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="24"
+                android:centerY="24"
+                android:gradientRadius="26">
+                <item android:color="#557B5BF5" android:offset="0" />
+                <item android:color="#001C1042" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Rounded Stremio diamond (lower dark facet) -->
+    <path android:pathData="M21.9,7.6C23.06,6.44 24.94,6.44 26.1,7.6L40.4,21.9C41.56,23.06 41.56,24.94 40.4,26.1L26.1,40.4C24.94,41.56 23.06,41.56 21.9,40.4L7.6,26.1C6.44,24.94 6.44,23.06 7.6,21.9Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="24"
+                android:startY="7"
+                android:endX="24"
+                android:endY="41">
+                <item android:color="#FF8C6EFF" android:offset="0" />
+                <item android:color="#FF6B4CE6" android:offset="0.52" />
+                <item android:color="#FF4C2EC2" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Classic Stremio upper-half brighter facet -->
+    <path
+        android:fillColor="#2AFFFFFF"
+        android:pathData="M21.9,7.6C23.06,6.44 24.94,6.44 26.1,7.6L40.4,21.9C40.98,22.48 41.27,23.24 41.27,24H6.73C6.73,23.24 7.02,22.48 7.6,21.9Z" />
+
+    <!-- Subtle inner border highlight -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38FFFFFF"
+        android:strokeWidth="0.9"
+        android:pathData="M22.2,8.3C23.2,7.3 24.8,7.3 25.8,8.3L39.7,22.2C40.7,23.2 40.7,24.8 39.7,25.8L25.8,39.7C24.8,40.7 23.2,40.7 22.2,39.7L8.3,25.8C7.3,24.8 7.3,23.2 8.3,22.2Z" />
+
+    <!-- Crisp white rounded play triangle (optically centered) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M19.8,17.4C19.8,16.15 21.18,15.4 22.22,16.08L32.15,22.68C33.08,23.3 33.08,24.7 32.15,25.32L22.22,31.92C21.18,32.6 19.8,31.85 19.8,30.6Z" />
+
+</vector>

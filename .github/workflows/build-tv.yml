@@ -1,0 +1,91 @@
+name: Build Styflix TV APK (Android TV / Google TV)
+
+on:
+  push:
+    branches: [ main, master ]
+    paths-ignore:
+      - '**/*.md'
+      - '.gitignore'
+      - 'LICENSE'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-tv:
+    name: Build Android TV / Google TV Release APK
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify Android TV / Google TV manifest & banner
+        run: |
+          test -f app/src/main/res/drawable-xhdpi/tv_banner.png || { echo "::error::Missing TV banner app/src/main/res/drawable-xhdpi/tv_banner.png"; exit 1; }
+          grep -q 'LEANBACK_LAUNCHER' app/src/main/AndroidManifest.xml || { echo "::error::Missing LEANBACK_LAUNCHER category in AndroidManifest.xml"; exit 1; }
+          grep -q 'android.software.leanback' app/src/main/AndroidManifest.xml || { echo "::error::Missing android.software.leanback feature in AndroidManifest.xml"; exit 1; }
+          grep -q 'android.hardware.touchscreen' app/src/main/AndroidManifest.xml || { echo "::error::Missing android.hardware.touchscreen feature in AndroidManifest.xml"; exit 1; }
+          grep -q 'android:banner="@drawable/tv_banner"' app/src/main/AndroidManifest.xml || { echo "::error::Missing android:banner attribute in AndroidManifest.xml"; exit 1; }
+          echo "Android TV / Google TV manifest and banner verified."
+
+      - name: Verify release keystore secret
+        if: ${{ env.KEYSTORE_BASE64 == '' }}
+        run: |
+          echo "::error::KEYSTORE_BASE64 secret is not set. Release builds require signing secrets. Run 'Build Aperture Debug APKs' for debug builds."
+          exit 1
+
+      - name: Restore google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+              echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > app/google-services.json
+              echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON_BASE64 secret."
+            elif [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+              echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON secret."
+            else
+              echo "::error::Missing app/google-services.json. Add it to the repo or set the GOOGLE_SERVICES_JSON (raw JSON) or GOOGLE_SERVICES_JSON_BASE64 GitHub Secret."
+              exit 1
+            fi
+          fi
+
+      - name: Decode release keystore
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "${{ runner.temp }}/release.jks"
+          echo "ANDROID_KEYSTORE_PATH=${{ runner.temp }}/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build TV Release APK
+        env:
+          TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --console=plain
+          mkdir -p "${{ runner.temp }}/tv-release"
+          cp app/build/outputs/apk/release/*.apk "${{ runner.temp }}/tv-release/"
+
+      - name: Upload TV Release APK
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: styflix-tv-release-apk
+          path: ${{ runner.temp }}/tv-release/*.apk
