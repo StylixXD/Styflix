@@ -249,7 +249,7 @@ class PlayerViewModel @Inject constructor(
                 if (!prefs.allowNsfwContent && !ContentSafetyFilter.isSafeMetadata(current.title, current.detailPath)) {
                     throw IllegalStateException("Playback blocked: NSFW / 18+ content is turned off in Settings.")
                 }
-                val results = providerManager.resolveAll(
+                val results = providerManager.resolveFirstPlayable(
                     subjectId = current.subjectId,
                     detailPath = current.detailPath,
                     season = current.season,
@@ -318,7 +318,7 @@ class PlayerViewModel @Inject constructor(
                 var resolvedSlug = candidateSlugs.firstOrNull().orEmpty().ifBlank { dub.subjectId }
                 var results: List<com.aperture.app.domain.model.ProviderResolutionResult> = emptyList()
                 for (candidateSlug in candidateSlugs) {
-                    val attempt = providerManager.resolveAll(
+                    val attempt = providerManager.resolveFirstPlayable(
                         subjectId = dub.subjectId,
                         detailPath = candidateSlug,
                         season = current.season,

@@ -3,7 +3,7 @@
   <h1>Styflix</h1>
   <p>A fast, minimal Android &amp; Android TV media hub built with Kotlin and Jetpack Compose.</p>
   <p>
-    <a href="https://github.com/StylixXD/Styflix/releases/latest"><img src="https://img.shields.io/badge/Release-v1.2.0-191A1D?style=flat-square&logo=android&logoColor=F2F2F2" alt="Version 1.2.0" /></a>
+    <a href="https://github.com/StylixXD/Styflix/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-191A1D?style=flat-square&logo=android&logoColor=F2F2F2" alt="Version 1.0.0" /></a>
     <img src="https://img.shields.io/badge/Kotlin-2.1.20-191A1D?style=flat-square&logo=kotlin&logoColor=F2F2F2" alt="Kotlin" />
     <img src="https://img.shields.io/badge/Compose-Material%203-191A1D?style=flat-square&logo=jetpackcompose&logoColor=F2F2F2" alt="Jetpack Compose" />
     <img src="https://img.shields.io/badge/Android-8.0%2B%20%7C%20TV-191A1D?style=flat-square" alt="Android 8.0+ and TV" />

@@ -681,6 +681,34 @@ class PlaybackProviderManager @Inject constructor(
         collected
     }
 
+    /**
+     * Fast path for clicking Play or switching episodes: returns immediately
+     * when the first provider produces playable streams (canceling slower providers).
+     */
+    suspend fun resolveFirstPlayable(
+        subjectId: String,
+        detailPath: String,
+        season: Int,
+        episode: Int,
+        title: String,
+    ): List<ProviderResolutionResult> = coroutineScope {
+        val collected = mutableListOf<ProviderResolutionResult>()
+        val flow = resolveProgressive(subjectId, detailPath, season, episode, title)
+        try {
+            flow.collect { res ->
+                collected.add(res)
+                if (res.streams.isNotEmpty()) {
+                    throw FirstStreamFoundException
+                }
+            }
+        } catch (_: FirstStreamFoundException) {
+            // Stop waiting on slower background providers once playable streams arrive.
+        }
+        collected
+    }
+
+    private object FirstStreamFoundException : java.util.concurrent.CancellationException("First playable stream found")
+
     private suspend fun runWithHealthAndTimeout(
         providerKey: String,
         providerName: String,

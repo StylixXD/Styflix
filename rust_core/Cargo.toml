@@ -1,0 +1,18 @@
+[package]
+name = "styflix_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "styflix_core"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+# Zero external dependencies for blazing-fast compile times and tiny .so size!
+# JNI C ABI is written cleanly with std::ffi for minimal binary footprint.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

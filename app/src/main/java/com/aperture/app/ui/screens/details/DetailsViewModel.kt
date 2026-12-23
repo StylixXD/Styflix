@@ -531,7 +531,7 @@ class DetailsViewModel @Inject constructor(
                 ).filter { it.isNotBlank() }.distinct()
                 val dubTitle = dubDetail?.item?.title?.ifBlank { detail.item.title } ?: detail.item.title
                 for (candidateSlug in candidateSlugs) {
-                    val dubResults = providerManager.resolveAll(
+                    val dubResults = providerManager.resolveFirstPlayable(
                         subjectId = preferredDub.subjectId,
                         detailPath = candidateSlug,
                         season = effectiveSeason,
@@ -551,7 +551,7 @@ class DetailsViewModel @Inject constructor(
             }
 
             if (results.isEmpty()) {
-                results = providerManager.resolveAll(
+                results = providerManager.resolveFirstPlayable(
                     subjectId = subjectId,
                     detailPath = primarySlug,
                     season = effectiveSeason,

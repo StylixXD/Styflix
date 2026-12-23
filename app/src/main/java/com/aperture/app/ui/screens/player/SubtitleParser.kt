@@ -19,6 +19,7 @@ object SubtitleParser {
 
     fun parse(rawContent: String): List<SubtitleCue> {
         if (rawContent.isBlank()) return emptyList()
+        com.aperture.app.core.StyflixNative.parseSubtitlesOrNull(rawContent)?.let { return it }
         val normalized = rawContent
             .removePrefix("\uFEFF")
             .replace("\r\n", "\n")
