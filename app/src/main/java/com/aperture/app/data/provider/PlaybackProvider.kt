@@ -691,9 +691,17 @@ class PlaybackProviderManager @Inject constructor(
         season: Int,
         episode: Int,
         title: String,
+        perProviderTimeoutMs: Long = 5_000L,
     ): List<ProviderResolutionResult> = coroutineScope {
         val collected = mutableListOf<ProviderResolutionResult>()
-        val flow = resolveProgressive(subjectId, detailPath, season, episode, title)
+        val flow = resolveProgressive(
+            subjectId = subjectId,
+            detailPath = detailPath,
+            season = season,
+            episode = episode,
+            title = title,
+            perProviderTimeoutMs = perProviderTimeoutMs,
+        )
         try {
             flow.collect { res ->
                 collected.add(res)

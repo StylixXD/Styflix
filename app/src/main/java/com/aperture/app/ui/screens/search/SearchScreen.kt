@@ -29,10 +29,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Sort
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -175,7 +175,7 @@ fun SearchScreen(
                         .border(0.75.dp, ApertureColors.GlassBorderSubtle, sortShape),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Sort,
+                        imageVector = Icons.AutoMirrored.Rounded.Sort,
                         contentDescription = "Sort",
                         tint = if (isExpressive) ApertureColors.OnSecondaryContainer else ApertureColors.TextPrimary,
                     )

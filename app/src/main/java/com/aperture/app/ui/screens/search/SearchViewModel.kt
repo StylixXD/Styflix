@@ -243,7 +243,16 @@ class SearchViewModel @Inject constructor(
             }
         }
         return when (state.sortOption) {
-            SearchSortOption.RELEVANCE -> list
+            SearchSortOption.RELEVANCE -> {
+                val q = state.query.trim()
+                if (q.isNotEmpty() && com.aperture.app.core.StyflixNative.isLoaded) {
+                    list.sortedByDescending { item ->
+                        com.aperture.app.core.StyflixNative.fuzzyScoreOrNull(q, item.title) ?: 0
+                    }
+                } else {
+                    list
+                }
+            }
             SearchSortOption.RATING -> list.sortedByDescending { it.rating.toDoubleOrNull() ?: 0.0 }
             SearchSortOption.NEWEST -> list.sortedByDescending { it.releaseDate }
         }

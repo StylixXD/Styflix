@@ -468,6 +468,8 @@ class DetailsViewModel @Inject constructor(
         return dubSlug to dubTitle
     }
 
+    private var resolveJob: kotlinx.coroutines.Job? = null
+
     fun resolveAndPlay(
         season: Int,
         episode: Int,
@@ -479,7 +481,8 @@ class DetailsViewModel @Inject constructor(
         val effectiveSeason = if (isSeries) season.coerceAtLeast(1) else 0
         val effectiveEpisode = if (isSeries) episode.coerceAtLeast(1) else 0
 
-        viewModelScope.launch {
+        resolveJob?.cancel()
+        resolveJob = viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 isResolvingSources = true,
                 sourceError = null,
@@ -517,18 +520,20 @@ class DetailsViewModel @Inject constructor(
                 preferredDub.subjectId.isNotBlank() &&
                 preferredDub.subjectId != subjectId
             ) {
-                val dubDetail = mediaRepository.getDetails(
-                    subjectId = preferredDub.subjectId,
-                    detailPath = preferredDub.detailPath,
-                    fallbackTitle = detail.item.title,
-                    strictIdMatch = true,
-                ).getOrNull()
+                val fastDubSlug = preferredDub.detailPath.trim()
+                val dubDetail = if (fastDubSlug.isBlank()) {
+                    mediaRepository.getDetails(
+                        subjectId = preferredDub.subjectId,
+                        detailPath = preferredDub.detailPath,
+                        fallbackTitle = detail.item.title,
+                        strictIdMatch = true,
+                    ).getOrNull()
+                } else null
                 val candidateSlugs = listOf(
-                    preferredDub.detailPath.trim(),
+                    fastDubSlug,
                     dubDetail?.item?.detailPath?.trim().orEmpty(),
                     preferredDub.subjectId.trim(),
-                    primarySlug.trim(),
-                ).filter { it.isNotBlank() }.distinct()
+                ).filter { it.isNotBlank() }.distinct().take(2)
                 val dubTitle = dubDetail?.item?.title?.ifBlank { detail.item.title } ?: detail.item.title
                 for (candidateSlug in candidateSlugs) {
                     val dubResults = providerManager.resolveFirstPlayable(
@@ -537,6 +542,7 @@ class DetailsViewModel @Inject constructor(
                         season = effectiveSeason,
                         episode = effectiveEpisode,
                         title = dubTitle,
+                        perProviderTimeoutMs = 4_000L,
                     )
                     if (dubResults.any { it.streams.isNotEmpty() }) {
                         results = dubResults

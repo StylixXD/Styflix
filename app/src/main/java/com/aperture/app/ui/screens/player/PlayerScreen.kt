@@ -1393,7 +1393,8 @@ fun PlayerScreen(
         // Video Surface
         AndroidView(
             factory = { ctx ->
-                PlayerView(ctx).apply {
+                (android.view.LayoutInflater.from(ctx)
+                    .inflate(com.aperture.app.R.layout.styflix_player_view, null, false) as PlayerView).apply {
                     player = exoPlayer
                     useController = false
                     setKeepContentOnPlayerReset(true)
