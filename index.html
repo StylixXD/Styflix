@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050507" />
-  <meta name="description" content="Styflix v1.3 — Open-source Android & Android TV media hub for Movies & TV, Anime, Manga, Novels, and Sports. Unified search, smart Hindi & English DUB selection, background downloads, and zero trackers." />
-  <title>Styflix — Movies, Anime &amp; Manga in one quiet app</title>
+  <meta name="description" content="Styflix v1.4 — Open-source Android & Android TV media hub for Movies & TV, Anime, Manga, Novels, Sports, and Live TV. India-first IPTV guide, unified search, smart Hindi & English DUB selection, background downloads, and zero trackers." />
+  <title>Styflix — Movies, Anime, Manga &amp; Live TV in one quiet app</title>
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1205,8 +1205,8 @@
         <a href="#changelog">Changelog</a>
         <a href="#install">Install</a>
       </nav>
-      <a class="nav-cta" id="navDownload" href="https://github.com/StylixXD/Styflix/releases/download/v1.3/styflix-v1.3.apk">
-        <span>Download v1.3</span>
+      <a class="nav-cta" id="navDownload" href="https://github.com/StylixXD/Styflix/releases/download/v1.4/styflix-v1.4.apk">
+        <span>Download v1.4</span>
       </a>
     </div>
     <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
@@ -1219,20 +1219,20 @@
         <div>
           <a class="release-pill" id="releasePill" href="#changelog">
             <span class="release-dot" aria-hidden="true"></span>
-            <span class="tnum" id="releasePillText">Styflix v1.3 · Build 23 · Latest</span>
+            <span class="tnum" id="releasePillText">Styflix v1.4 · Build 24 · Latest</span>
           </a>
-          <h1>Movies, anime, and manga in one quiet app.</h1>
+          <h1>Movies, anime, manga &amp; live TV in one quiet app.</h1>
           <p class="hero-lead">
-            Built for Android phones, tablets, and TVs. Search across all built-in sources at once,
-            automatically launch your preferred Hindi or English DUB, download episodes in the background,
+            Built for Android phones, tablets, and TVs. Stream India-first free-to-air Live TV with channel zapping,
+            search all built-in sources at once, auto-pick your preferred Hindi or English DUB, download in the background,
             and read manga with automatic backup fallback.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary" id="heroDownload" href="https://github.com/StylixXD/Styflix/releases/download/v1.3/styflix-v1.3.apk">
+            <a class="btn-primary" id="heroDownload" href="https://github.com/StylixXD/Styflix/releases/download/v1.4/styflix-v1.4.apk">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-              <span id="heroDownloadLabel">Download v1.3 APK</span>
+              <span id="heroDownloadLabel">Download v1.4 APK</span>
             </a>
-            <a class="btn-secondary" href="https://github.com/StylixXD/Styflix/releases/tag/v1.3" target="_blank" rel="noopener">
+            <a class="btn-secondary" href="https://github.com/StylixXD/Styflix/releases/tag/v1.4" target="_blank" rel="noopener">
               Release notes
             </a>
             <a class="btn-secondary" href="https://stylixxd.github.io/Styflix-addons/" target="_blank" rel="noopener">
@@ -1240,9 +1240,9 @@
             </a>
           </div>
           <div class="hero-meta tnum">
-            <span id="heroSize">8.6 MB</span>
+            <span id="heroSize">8.7 MB</span>
             <span>Android 8.0+</span>
-            <span>20 built-in sources</span>
+            <span>20 built-in sources + Live TV</span>
             <span>Zero ads &amp; trackers</span>
           </div>
 
@@ -1259,9 +1259,9 @@
           </div>
         </div>
 
-        <!-- Interactive Phone Preview mirroring the real Styflix v1.3 interface -->
+        <!-- Interactive Phone Preview mirroring the real Styflix v1.4 interface -->
         <div class="phone-stage">
-          <div class="phone" id="phoneTilt" aria-label="Interactive Styflix v1.3 mobile app preview">
+          <div class="phone" id="phoneTilt" aria-label="Interactive Styflix v1.4 mobile app preview">
             <div class="phone-screen">
               <div class="p-hero" id="phoneHero">
                 <div class="p-topbar">
@@ -1295,13 +1295,14 @@
                 </div>
               </div>
 
-              <!-- Real 5-Category Pill Bar -->
+              <!-- Real 6-Category Pill Bar -->
               <div class="p-cats" role="tablist" aria-label="App categories">
                 <button class="p-cat active" data-cat="movies">Movies &amp; TV <span class="p-cat-count tnum">7</span></button>
                 <button class="p-cat" data-cat="anime">Anime <span class="p-cat-count tnum">6</span></button>
                 <button class="p-cat" data-cat="manga">Manga <span class="p-cat-count tnum">5</span></button>
                 <button class="p-cat" data-cat="novels">Novels <span class="p-cat-count tnum">1</span></button>
                 <button class="p-cat" data-cat="sports">Sports <span class="p-cat-count tnum">1</span></button>
+                <button class="p-cat" data-cat="livetv">Live TV <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;margin-left:3px;vertical-align:middle;"></span></button>
               </div>
 
               <div class="p-section-head">
@@ -1340,12 +1341,12 @@
       </div>
     </section>
 
-    <!-- Interactive v1.3 Smart Engine Lab -->
+    <!-- Interactive v1.4 Smart Engine Lab -->
     <section id="engine">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Try what makes v1.3 smart.</h2>
-          <p>Test how Styflix searches all sources in parallel, picks the best language and DUB automatically, and recovers if any source stalls.</p>
+          <h2>Try what makes v1.4 smart.</h2>
+          <p>Test how Styflix searches all sources in parallel, picks the best language and DUB automatically, and recovers if any stream or live channel stalls.</p>
         </div>
 
         <div class="lab-card">
@@ -1422,15 +1423,24 @@
         <div class="bento">
           <article class="feat wide">
             <span class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M17 2l-5 5-5-5"/></svg>
+            </span>
+            <h3>Live TV Channel Guide &amp; Instant Zapping</h3>
+            <p>Open Live TV from the 6th Home pill while keeping the 5-tab dock clean. Defaults to India free-to-air IPTV feeds with country chips (India, All, USA, UK, Global), isolated channel search, pinned favorites, custom M3U playlists, and automatic skip when a channel goes offline.</p>
+            <div class="feat-pills">
+              <span class="feat-pill">India default + Global</span>
+              <span class="feat-pill">6h smart cache (+49 KB)</span>
+              <span class="feat-pill">BYO M3U playlists</span>
+              <span class="feat-pill">TV D-pad zapping</span>
+            </div>
+          </article>
+
+          <article class="feat">
+            <span class="feat-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             </span>
-            <h3>All-Sources Unified Search &amp; Best-Source Playback</h3>
-            <p>Search once across up to 8 enabled Movies &amp; TV, Anime, and Manga sources in parallel with progressive streaming results. Duplicate titles merge automatically while preserving exact addon routing.</p>
-            <div class="feat-pills">
-              <span class="feat-pill">Parallel 6.5s fan-out</span>
-              <span class="feat-pill">Auto deduplication</span>
-              <span class="feat-pill">Preferred DUB priority</span>
-            </div>
+            <h3>All-Sources Unified Search</h3>
+            <p>Search once across up to 8 enabled Movies &amp; TV, Anime, and Manga sources in parallel with auto deduplication and preferred DUB priority.</p>
           </article>
 
           <article class="feat">
@@ -1462,7 +1472,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
             </span>
             <h3>Private by Default</h3>
-            <p>No ads, no analytics SDK, no advertising ID, and tracker-stripped URLs. Open source and lightweight at 8.6 MB.</p>
+            <p>No ads, no analytics SDK, no advertising ID, and tracker-stripped URLs. Open source and lightweight at 8.7 MB.</p>
           </article>
 
           <article class="feat">
@@ -1481,7 +1491,7 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Built for the couch too.</h2>
-          <p>The exact same APK runs natively on Android TV and Google TV with D-pad focus rings, wide spotlight rows, and local Wi-Fi QR transfer.</p>
+          <p>The exact same APK runs natively on Android TV and Google TV with D-pad focus rings, Live TV channel zapping, wide spotlight rows, and local Wi-Fi QR transfer.</p>
         </div>
 
         <div class="tv-frame">
@@ -1492,21 +1502,21 @@
                 <span class="tv-pill">Movies &amp; TV</span>
                 <span class="tv-pill">Anime</span>
                 <span class="tv-pill">Manga</span>
-                <span class="tv-pill">Sports</span>
+                <span class="tv-pill">Live TV</span>
                 <span class="tv-pill">QR Connect</span>
               </div>
               <h3>D-pad first, zero pointer hacks.</h3>
-              <p>Connect your phone on the same Wi-Fi to transfer sources or manage settings with a single QR scan. Full Leanback launcher banner included.</p>
+              <p>Flip Live TV channels with D-pad or Channel Up/Down, or connect your phone on the same Wi-Fi to transfer sources with a single QR scan.</p>
               <a class="btn-secondary" href="#install">Sideload on TV</a>
             </div>
             <div class="tv-cards" aria-hidden="true">
               <div class="tv-poster focus">
-                <b>Solo Leveling</b>
-                <small>S2 • Hindi DUB</small>
+                <b>Live TV · IN</b>
+                <small>D-pad / Ch Up-Down</small>
               </div>
               <div class="tv-poster">
-                <b>Dune: Part Two</b>
-                <small>2024 • 4K HDR</small>
+                <b>Solo Leveling</b>
+                <small>S2 • Hindi DUB</small>
               </div>
               <div class="tv-poster">
                 <b>One Piece</b>
@@ -1531,27 +1541,27 @@
             <article class="rel-card latest">
               <div class="rel-head">
                 <div class="rel-title">
-                  <span id="latestRelTitle">Styflix v1.3</span>
+                  <span id="latestRelTitle">Styflix v1.4</span>
                   <span class="rel-tag">Latest</span>
                 </div>
-                <span class="rel-date tnum" id="latestRelMeta">Build 23 · 8.6 MB</span>
+                <span class="rel-date tnum" id="latestRelMeta">Build 24 · 8.7 MB</span>
               </div>
               <ul class="rel-list" id="latestRelNotes">
-                <li><strong>Unified Cross-Addon Search:</strong> Parallel search across up to 8 enabled sources with progressive results and deduplication.</li>
-                <li><strong>Smart Language &amp; DUB Chain:</strong> Automatically prioritizes Preferred Language + DUB (e.g. Hindi Dub → Hindi → English Dub → English).</li>
-                <li><strong>Automatic Audio Selection:</strong> Passes DUB/SUB end-to-end into ExoPlayer multi-audio track selection — no manual 3-dot switching.</li>
+                <li><strong>Live TV Channel Guide (6th Home Pill):</strong> India-first free-to-air IPTV feeds (<code>India</code> · <code>All</code> · <code>USA</code> · <code>UK</code> · <code>Global</code>) with 6-hour disk/memory cache (+49 KB APK).</li>
+                <li><strong>Dedicated Search, Favorites &amp; BYO M3U:</strong> Separate channel search bar, persistent star/pin favorites, 10 category chips, and custom <code>.m3u</code> playlist support.</li>
+                <li><strong>Player Zapping &amp; Auto-Skip:</strong> Prev/Next channel controls, right-side Channels drawer, TV D-pad Up/Down zapping, and capped offline auto-switch (5 skips max).</li>
               </ul>
             </article>
 
             <article class="rel-card">
               <div class="rel-head">
-                <div class="rel-title">Styflix v1.2 (Build 22)</div>
+                <div class="rel-title">Styflix v1.3 (Build 23)</div>
                 <span class="rel-date tnum">8.6 MB · In-place upgrade</span>
               </div>
               <ul class="rel-list">
-                <li><strong>Spotlight Hero &amp; 5-Category Pill Bar:</strong> Clipped <code>HorizontalPager</code> hero with dot/pill indicator and Movies &amp; TV, Anime, Manga, Novels, and Sports pills.</li>
-                <li><strong>Clean Typography &amp; Dock:</strong> Switched UI labels to Instrument Sans and restored the standard Home dock icon.</li>
-                <li><strong>Background Downloads &amp; MangaNato:</strong> Added foreground service notifications and verified MangaNato JSON + WebP source (20 built-in total).</li>
+                <li><strong>Unified Cross-Addon Search:</strong> Parallel search across up to 8 enabled sources with progressive results and deduplication.</li>
+                <li><strong>Smart Language &amp; DUB Chain:</strong> Automatically prioritizes Preferred Language + DUB (e.g. Hindi Dub → Hindi → English Dub → English).</li>
+                <li><strong>Automatic Audio Selection:</strong> Passes DUB/SUB end-to-end into ExoPlayer multi-audio track selection — no manual 3-dot switching.</li>
               </ul>
             </article>
           </div>
@@ -1559,13 +1569,13 @@
           <aside class="verify-card" aria-label="APK verification details">
             <h3>APK Verification</h3>
             <div class="spec-row"><span>Package</span><span class="tnum">com.stylixxd.styflix</span></div>
-            <div class="spec-row"><span>Version</span><span class="tnum" id="specVersion">1.3 (code 23)</span></div>
-            <div class="spec-row"><span>File size</span><span class="tnum" id="specSize">9,029,721 bytes</span></div>
+            <div class="spec-row"><span>Version</span><span class="tnum" id="specVersion">1.4 (code 24)</span></div>
+            <div class="spec-row"><span>File size</span><span class="tnum" id="specSize">9,078,873 bytes</span></div>
             <div class="spec-row"><span>Signing</span><span>v1 + v2 + v3 · 16 KB aligned</span></div>
             <div class="spec-row"><span>Minimum Android</span><span>8.0 (API 26) / Target 15</span></div>
             <div>
-              <div style="font-size:0.78rem;color:var(--text-dim);margin-bottom:6px;font-weight:600;">SHA-256 checksum (v1.3)</div>
-              <div class="hash-box" id="shaBox">91cb5607e90d2d72c6aabe4ca59fa8e7d05d1488db5bfbc56428fa59a997634a</div>
+              <div style="font-size:0.78rem;color:var(--text-dim);margin-bottom:6px;font-weight:600;">SHA-256 checksum (v1.4)</div>
+              <div class="hash-box" id="shaBox">f70a01ce0c8813b43f42fadbc1fe28da8abb3b7f19f432d18452fd8ace3efa0f</div>
             </div>
             <button class="btn-secondary" type="button" id="copyShaBtn" style="width:100%;">Copy SHA-256</button>
           </aside>
@@ -1578,23 +1588,23 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Up and running in 30 seconds.</h2>
-          <p>All 20 curated sources are bundled inside the APK — no manual repo pasting required.</p>
+          <p>All 20 curated sources plus the Live TV guide are built right into the APK — no manual repo pasting required.</p>
         </div>
         <div class="steps">
           <div class="step">
             <span class="step-num tnum">1</span>
             <h3>Download the APK</h3>
-            <p>Tap Download v1.3 APK above or open the GitHub Releases page. File size is around 8.6 MB.</p>
+            <p>Tap Download v1.4 APK above or open the GitHub Releases page. File size is around 8.7 MB.</p>
           </div>
           <div class="step">
             <span class="step-num tnum">2</span>
             <h3>Allow &amp; install</h3>
-            <p>If upgrading from v1.2, install right over it to keep your watchlist, downloads, and settings.</p>
+            <p>If upgrading from v1.3 or v1.2, install right over it to keep your watchlist, downloads, and settings.</p>
           </div>
           <div class="step">
             <span class="step-num tnum">3</span>
             <h3>Pick your language</h3>
-            <p>Choose your preferred audio language and DUB/SUB mode in Settings — Styflix remembers it automatically.</p>
+            <p>Choose your preferred audio language and DUB/SUB mode in Settings — or tap Live TV on Home to start watching instantly.</p>
           </div>
         </div>
 
@@ -1603,8 +1613,12 @@
         </div>
         <div class="faq">
           <details class="faq-item" open>
-            <summary>Will upgrading from v1.2 wipe my saved shows or downloads?</summary>
-            <p>No. v1.3 uses the exact same signing certificate and package name (com.stylixxd.styflix), so installing over v1.2 upgrades in place and preserves your library, progress, and settings.</p>
+            <summary>Will upgrading from v1.3 or v1.2 wipe my saved shows or downloads?</summary>
+            <p>No. v1.4 uses the exact same signing certificate and package name (com.stylixxd.styflix), so installing over earlier builds upgrades in place and preserves your library, progress, favorites, and settings.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What channels are included in Live TV?</summary>
+            <p>Styflix loads legal, public free-to-air IPTV feeds (defaulting to India, with USA, UK, All, and Global chips) lazily with a 6-hour cache. Paid/DRM cable channels are not included, though you can paste any authorized .m3u / .m3u8 URL via the + button.</p>
           </details>
           <details class="faq-item">
             <summary>How does Hindi / English DUB priority work?</summary>
@@ -1628,9 +1642,9 @@
         <div class="cta-box">
           <img src="./logo.png" alt="Styflix logo" width="52" height="52" />
           <h2>Watch without the clutter.</h2>
-          <p>Download Styflix v1.3 for Android phones, tablets, and Android TV — free, open-source, and tracker-free.</p>
+          <p>Download Styflix v1.4 for Android phones, tablets, and Android TV — free, open-source, and tracker-free.</p>
           <div class="hero-actions" style="justify-content:center;margin:6px 0 0;">
-            <a class="btn-primary" id="footerDownload" href="https://github.com/StylixXD/Styflix/releases/download/v1.3/styflix-v1.3.apk">Download v1.3 APK</a>
+            <a class="btn-primary" id="footerDownload" href="https://github.com/StylixXD/Styflix/releases/download/v1.4/styflix-v1.4.apk">Download v1.4 APK</a>
             <a class="btn-secondary" href="https://github.com/StylixXD/Styflix" target="_blank" rel="noopener">GitHub Repo</a>
           </div>
         </div>
@@ -1709,12 +1723,12 @@
         });
       }
 
-      // 4. Interactive Phone Slides + Real 5-Category Switcher
+      // 4. Interactive Phone Slides + Real 6-Category Switcher
       const slides = [
         { title: "Solo Leveling", rating: "8.9", meta: "2024 • Action • Fantasy", desc: "Auto-selects your preferred Hindi or English DUB without digging into player menus.", cta: "▶ Watch now", src: "Anipm" },
+        { title: "Live TV · India", rating: "LIVE", meta: "Free-to-air • 6h Cache", desc: "Dedicated channel search, pinned favorites, D-pad zapping, and offline auto-skip.", cta: "▶ Watch live", src: "Live TV" },
         { title: "Dune: Part Two", rating: "8.7", meta: "2024 • Sci-Fi • Drama", desc: "Search across all built-in sources simultaneously and pick the sharpest stream.", cta: "▶ Watch now", src: "All Sources" },
         { title: "One Piece", rating: "9.1", meta: "1,203 Chapters • WebP", desc: "Read effortlessly with MangaNato, MangaPill, MangaKatana, and auto backup fallback.", cta: "▶ Read now", src: "MangaNato" },
-        { title: "Live Match Center", rating: "LIVE", meta: "Sports • Adaptive HLS", desc: "Smooth playback tuned with 15s/25s streaming timeouts and stall recovery.", cta: "▶ Watch live", src: "Sports" },
       ];
       let slideIdx = 0;
       function renderSlide(i) {
@@ -1779,6 +1793,15 @@
             ["Cricket Live", "HD Stream"],
             ["Football", "Highlights"],
             ["Motorsport", "Replays"],
+          ],
+        },
+        livetv: {
+          title: "India Live TV",
+          badge: "Separate search",
+          items: [
+            ["News HD", "LIVE • 1080p"],
+            ["Music 24/7", "LIVE • HD"],
+            ["Regional TV", "Pin ★ Ready"],
           ],
         },
       };
